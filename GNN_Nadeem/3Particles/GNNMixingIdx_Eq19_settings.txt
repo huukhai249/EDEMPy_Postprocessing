@@ -1,0 +1,10 @@
+# Thay tên loại hạt và khoảng thời gian theo file .dem.
+am_type = AM
+cb_type = CB_SubParticle
+binder_type = Binder
+start_time = 0
+end_time = 14
+k_neighbors = 12
+batch_size = 20000
+workers = 8
+make_plots = yes

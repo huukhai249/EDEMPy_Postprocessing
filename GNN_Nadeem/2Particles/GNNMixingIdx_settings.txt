@@ -1,0 +1,9 @@
+# Optimized two-species settings (same original filename, clearer syntax)
+analysis_start_time = 0.8
+analysis_end_time = 14.0
+k_neighbors = 12
+am_type = AM
+cb_type = CB_SubParticle
+batch_size = 20000
+workers = 8
+make_plots = yes

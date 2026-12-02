@@ -1,0 +1,14 @@
+test_batch_size_does_not_change_result (test_gnn_nadeem_eq19.GNNTests.test_batch_size_does_not_change_result) ... ok
+test_coincident_centers_exclude_only_self (test_gnn_nadeem_eq19.GNNTests.test_coincident_centers_exclude_only_self) ... ok
+test_deck_pipeline_and_outputs (test_gnn_nadeem_eq19.GNNTests.test_deck_pipeline_and_outputs) ... ok
+test_effective_k_and_equal_counts (test_gnn_nadeem_eq19.GNNTests.test_effective_k_and_equal_counts) ... ok
+test_example_settings (test_gnn_nadeem_eq19.GNNTests.test_example_settings) ... ok
+test_missing_species (test_gnn_nadeem_eq19.GNNTests.test_missing_species) ... ok
+test_random_label_reference_by_exact_enumeration (test_gnn_nadeem_eq19.GNNTests.test_random_label_reference_by_exact_enumeration) ... ok
+test_segregated (test_gnn_nadeem_eq19.GNNTests.test_segregated) ... ok
+test_unequal_counts (test_gnn_nadeem_eq19.GNNTests.test_unequal_counts) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.426s
+
+OK

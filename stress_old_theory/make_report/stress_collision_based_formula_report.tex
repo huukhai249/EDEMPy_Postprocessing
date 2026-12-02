@@ -1,0 +1,218 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,booktabs,longtable,array}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\arraystretch}{1.2}
+
+\title{Collision-Based Export Formula Report}
+\author{Generated from stress\_collision\_based.py}
+\date{}
+\begin{document}
+\maketitle
+\noindent Formulas implemented in stress\_collision\_based.py\par
+\medskip
+\noindent This document summarizes the exact formulas currently implemented in stress\_collision\_based.py to produce exported CSV data.
+
+\section*{Output files}
+\begin{longtable}{p{0.18\textwidth}p{0.32\textwidth}p{0.42\textwidth}}
+\toprule
+\textbf{Type} & \textbf{File name pattern} & \textbf{Content}\\
+\midrule
+\endhead
+Summary CSV & \texttt{<dem>\_collision\_over\_time.csv} & One row per processed timestep.\\
+Extracted CSV & \texttt{<dem>\_collision\_extracted\_at\_<time>.csv} & Per-collision values at the selected extract time.\\
+\bottomrule
+\end{longtable}
+
+\section*{Notation}
+\begin{longtable}{p{0.22\textwidth}p{0.70\textwidth}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning}\\
+\midrule
+\endhead
+$k$ & Current timestep index.\\
+$t_k$ & Current sample time returned by EDEM for timestep k.\\
+$\Delta t_k$ & Interval length from the previous sample to the current sample.\\
+$C_k$ & Set of collisions present in the current surfSurf sample.\\
+$N_k = |C_k|$ & Number of sampled collisions at timestep k.\\
+$s_i, e_i$ & Start time and end time of collision i reported by EDEM.\\
+$\tau_i^{overlap}$ & Overlap duration of collision i with the interval [t\_(k-1), t\_k].\\
+$d_i$ & Full contact duration of collision i.\\
+$m_{1,i}, m_{2,i}$ & Masses of the two particles in collision i.\\
+$r_{1,i}, r_{2,i}$ & Radii of the two particles in collision i.\\
+$\mathbf{F}_{n,i}, \mathbf{F}_{s,i}$ & Current total normal and total tangential force vectors from EDEM.\\
+$F_{n,i}, F_{s,i}, F_i$ & Magnitudes of normal, tangential, and total collision force used in the code.\\
+$E_{n,i}, E_{s,i}, E_i$ & Normal, shear, and total collision energies used in the code.\\
+$\mu_i$ & Reduced mass of collision i.\\
+$H_k$ & Host particles selected by the configured host material.\\
+\bottomrule
+\end{longtable}
+
+\section*{Core equations}
+\paragraph{C1. Interval length}
+\[
+\Delta t_k = \max(0, t_k - t_{k-1})
+\]
+For the first processed timestep, the implementation uses 0 as the previous time if no earlier sample is available.
+
+\paragraph{C2. Overlap duration inside the current interval}
+\[
+\tau_i^{overlap} = \max\!\left(0, \min(e_i, t_k) - \max(s_i, t_{k-1})\right)
+\]
+This is the contact time attributed to the current interval for collision i.
+
+\paragraph{C3. Full contact duration of one collision}
+\[
+d_i = \max(0, e_i - s_i)
+\]
+Used for the summary field Ave\_contact\_duration\_per\_collision.
+
+\paragraph{C4. Collision frequency based on new collisions started in the interval}
+\[
+f_k^{coll} = \frac{N_k^{new}}{\Delta t_k}
+\]
+N\_k\textasciicircum{}new is the count of sampled collisions whose start time lies inside the current interval.
+
+\paragraph{C5. Current force magnitudes}
+\[
+F_{n,i} = \|\mathbf{F}_{n,i}\|,\quad F_{s,i} = \|\mathbf{F}_{s,i}\|,\quad F_i = \|\mathbf{F}_{n,i} + \mathbf{F}_{s,i}\|
+\]
+The total collision force magnitude is the norm of the vector sum, not the sum of norms.
+
+\paragraph{C6. Maximum-force magnitude used for impact statistics}
+\[
+F_i^{max} = \|\mathbf{F}_{n,i}^{max} + \mathbf{F}_{s,i}^{max}\|
+\]
+Used for Ave\_Fcol\_Max\_per\_collision, Max\_Fcol\_Max\_per\_collision, and high\_impact\_event\_fraction.
+
+\paragraph{C7. Reduced mass}
+\[
+\mu_i = \frac{m_{1,i} m_{2,i}}{m_{1,i} + m_{2,i}}
+\]
+If the denominator is zero, the code treats the reduced mass as invalid and writes zero for specific-intensity terms.
+
+\paragraph{C8. Collision specific-intensity values}
+\[
+SI_{n,i} = \frac{E_{n,i}}{\mu_i},\quad SI_{s,i} = \frac{E_{s,i}}{\mu_i},\quad SI_i = \frac{E_i}{\mu_i}
+\]
+Here E\_i = E\_\{n,i\} + E\_\{s,i\}. The current code sets dissipation energy to zero.
+
+\paragraph{C9. Collision area proxy used in stress calculations}
+\[
+A_i = \pi \left(\frac{r_{1,i} + r_{2,i}}{2}\right)^2
+\]
+This is a geometric proxy area from the current implementation, not a Hertz contact patch.
+
+\paragraph{C10. Trapezoidal impulse for matched sampled collisions}
+\[
+J_{n,i} = \frac{1}{2}\left(F_{n,i}^{prev} + F_{n,i}^{curr}\right)\tau_i^{overlap},\quad J_{s,i} = \frac{1}{2}\left(F_{s,i}^{prev} + F_{s,i}^{curr}\right)\tau_i^{overlap},\quad J_i = \frac{1}{2}\left(F_i^{prev} + F_i^{curr}\right)\tau_i^{overlap}
+\]
+The code matches current and previous collisions by unordered particle pair and, when needed, nearest contact position.
+
+\paragraph{C11. Collision stress values from impulse, overlap time, and area}
+\[
+\sigma_{n,i} = \frac{J_{n,i}}{\tau_i^{overlap} A_i},\quad \sigma_{s,i} = \frac{J_{s,i}}{\tau_i^{overlap} A_i},\quad \sigma_i = \frac{J_i}{\tau_i^{overlap} A_i}
+\]
+If overlap time or area is non-positive, the code writes zero.
+
+\paragraph{C12. Collision power values}
+\[
+P_{n,i} = \frac{E_{n,i}}{\Delta t_k},\quad P_{s,i} = \frac{E_{s,i}}{\Delta t_k},\quad P_i = \frac{E_i}{\Delta t_k}
+\]
+Power uses the current interval length in the denominator.
+
+\paragraph{C13. Aggregate specific energy by collision}
+\[
+SE_{n,k}^{coll} = \frac{\sum_{i \in C_k} E_{n,i}}{\sum_{i \in C_k} \mu_i},\quad SE_{s,k}^{coll} = \frac{\sum_{i \in C_k} E_{s,i}}{\sum_{i \in C_k} \mu_i},\quad SE_k^{coll} = \frac{\sum_{i \in C_k} E_i}{\sum_{i \in C_k} \mu_i}
+\]
+The implementation aggregates energy first and then divides by the sum of valid reduced masses.
+
+\paragraph{C14. Particle split used for particle SI values still exported in the collision summary CSV}
+\[
+E_{n,p} = \frac{1}{2}\sum_{i \sim p} E_{n,i},\quad E_{s,p} = \frac{1}{2}\sum_{i \sim p} E_{s,i},\quad SI_{n,p} = \frac{E_{n,p}}{m_p},\quad SI_{s,p} = \frac{E_{s,p}}{m_p}
+\]
+These particle-based SI values appear in collision\_over\_time.csv because the shared timestep core computes both collision and particle summaries.
+
+\paragraph{C15. Host-particle rotational metrics}
+\[
+d_{h,k}^{rot} = r_h \|\boldsymbol{\omega}_h\| \Delta t_k,\quad \xi_{h,k} = I[n_{h,k} > 0],\quad D_{h,k}^{rot} = D_{h,k-1}^{rot} + \xi_{h,k} d_{h,k}^{rot},\quad T_{h,k}^{contact} = T_{h,k-1}^{contact} + \xi_{h,k}\Delta t_k
+\]
+The contact indicator uses the current sampled active collision count for each host particle.
+
+\section*{Summary CSV fields}
+\begin{longtable}{p{0.28\textwidth}p{0.27\textwidth}p{0.35\textwidth}}
+\toprule
+\textbf{Field} & \textbf{Calculation / reference} & \textbf{Meaning}\\
+\midrule
+\endhead
+\texttt{time} & Current sample time t\_k. & EDEM time value for the processed timestep.\\
+\texttt{number\_of\_collisions} & N\_k = |C\_k|. & Number of sampled collisions in the current surfSurf snapshot.\\
+\texttt{Ave\_contact\_duration\_per\_collision} & Mean of d\_i over current sampled collisions. Eq. C3. & Average full contact duration.\\
+\texttt{total\_collision\_time} & Sum of tau\_i\textasciicircum{}overlap over sampled collisions. Eq. C2. & Total overlap time attributed to the current interval.\\
+\texttt{average\_collision\_time} & Mean of tau\_i\textasciicircum{}overlap over sampled collisions. Eq. C2. & Average overlap time per sampled collision in the current interval.\\
+\texttt{collision\_frequency} & N\_k\textasciicircum{}new / Delta t\_k. Eq. C4. & Frequency of newly started sampled collisions in the interval.\\
+\texttt{Ave\_TotalColForce\_inSys\_byCollision} & Mean of F\_i over sampled collisions. Eq. C5. & Average current total collision force magnitude.\\
+\texttt{Ave\_Fcol\_Max\_per\_collision} & Mean of F\_i\textasciicircum{}max. Eq. C6. & Average maximum force magnitude.\\
+\texttt{Max\_Fcol\_Max\_per\_collision} & Max of F\_i\textasciicircum{}max. Eq. C6. & Largest maximum force magnitude in the sampled collision set.\\
+\texttt{high\_impact\_event\_fraction} & Count(F\_i\textasciicircum{}max > threshold) / N\_k. Eq. C6. & Fraction of sampled collisions above the configured impact threshold.\\
+\texttt{Ave\_SI\_normal\_per\_collision} & Mean of SI\_n,i over valid reduced masses. Eq. C8. & Average collision normal specific intensity.\\
+\texttt{Ave\_SI\_shear\_per\_collision} & Mean of SI\_s,i over valid reduced masses. Eq. C8. & Average collision shear specific intensity.\\
+\texttt{Ave\_SI\_total\_per\_collision} & Mean of SI\_i over valid reduced masses. Eq. C8. & Average collision total specific intensity.\\
+\texttt{Total\_normal\_specific\_energy\_by\_collision} & Aggregate collision normal specific energy. Eq. C13. & Energy summed over collisions, then divided by summed reduced mass.\\
+\texttt{Total\_shear\_specific\_energy\_by\_collision} & Aggregate collision shear specific energy. Eq. C13. & Energy summed over collisions, then divided by summed reduced mass.\\
+\texttt{Total\_specific\_energy\_by\_collision} & Aggregate collision total specific energy. Eq. C13. & Energy summed over collisions, then divided by summed reduced mass.\\
+\texttt{Ave\_SI\_normal\_per\_particle} & Mean over particles of SI\_n,p from the shared core. Eq. C14. & Particle-based normal SI still written into the collision summary CSV.\\
+\texttt{Ave\_SI\_shear\_per\_particle} & Mean over particles of SI\_s,p from the shared core. Eq. C14. & Particle-based shear SI still written into the collision summary CSV.\\
+\texttt{Ave\_SI\_total\_per\_particle} & Mean over particles of SI\_p from the shared core. Eq. C14. & Particle-based total SI still written into the collision summary CSV.\\
+\texttt{Ave\_normal\_stress\_value\_per\_collision} & Mean of sigma\_n,i over sampled collisions. Eq. C11. & Average normal stress proxy per collision.\\
+\texttt{Ave\_shear\_stress\_value\_per\_collision} & Mean of sigma\_s,i over sampled collisions. Eq. C11. & Average shear stress proxy per collision.\\
+\texttt{Ave\_stress\_value\_per\_collision} & Mean of sigma\_i over sampled collisions. Eq. C11. & Average total stress proxy per collision.\\
+\texttt{Ave\_normal\_power\_per\_collision} & Mean of P\_n,i over sampled collisions. Eq. C12. & Average normal power per collision.\\
+\texttt{Ave\_shear\_power\_per\_collision} & Mean of P\_s,i over sampled collisions. Eq. C12. & Average shear power per collision.\\
+\texttt{Ave\_power\_per\_collision} & Mean of P\_i over sampled collisions. Eq. C12. & Average total power per collision.\\
+\texttt{Total\_normal\_power\_by\_collision} & Sum of P\_n,i over sampled collisions. Eq. C12. & Total normal power across the current sampled collision set.\\
+\texttt{Total\_shear\_power\_by\_collision} & Sum of P\_s,i over sampled collisions. Eq. C12. & Total shear power across the current sampled collision set.\\
+\texttt{Total\_power\_by\_collision} & Sum of P\_i over sampled collisions. Eq. C12. & Total power across the current sampled collision set.\\
+\texttt{Ave\_rotational\_distance\_per\_host\_particle} & Mean of d\_h,k\textasciicircum{}rot over all host particles sampled at k. Eq. C15. & Average host rotational distance in the current interval.\\
+\texttt{Ave\_rotational\_distance\_total\_per\_host\_particle} & Mean of D\_h,k\textasciicircum{}rot over host particles with xi\_h,k = 1. Eq. C15. & Average cumulative host rotational distance among currently contacting host particles.\\
+\texttt{Ave\_cumulative\_contact\_time\_per\_host\_particle} & Mean of T\_h,k\textasciicircum{}contact over host particles with xi\_h,k = 1. Eq. C15. & Average cumulative host contact time among currently contacting host particles.\\
+\bottomrule
+\end{longtable}
+
+\section*{Extracted CSV fields}
+\begin{longtable}{p{0.28\textwidth}p{0.27\textwidth}p{0.35\textwidth}}
+\toprule
+\textbf{Field} & \textbf{Calculation / reference} & \textbf{Meaning}\\
+\midrule
+\endhead
+\texttt{time} & Scalar t\_k for the extract timestep. & Written once at the top of the extracted block by the CSV expansion helper.\\
+\texttt{collision\_id} & Row index 0, 1, ..., N\_k - 1. & Local collision row number in the current extract snapshot, not a persistent collision ID.\\
+\texttt{first\_particle\_id} & Raw first collision particle ID from EDEM. & First particle in the sampled collision pair.\\
+\texttt{second\_particle\_id} & Raw second collision particle ID from EDEM. & Second particle in the sampled collision pair.\\
+\texttt{specific\_energy\_normal\_per\_collision} & SI\_n,i when reduced mass is valid, else 0. Eq. C8. & Collision normal specific intensity.\\
+\texttt{specific\_energy\_shear\_per\_collision} & SI\_s,i when reduced mass is valid, else 0. Eq. C8. & Collision shear specific intensity.\\
+\texttt{specific\_energy\_total\_per\_collision} & SI\_i when reduced mass is valid, else 0. Eq. C8. & Collision total specific intensity.\\
+\texttt{collision\_area} & A\_i from Eq. C9. & Collision area proxy used by the stress calculation.\\
+\texttt{normal\_force\_magnitude\_per\_collision} & F\_n,i from Eq. C5. & Current normal-force magnitude.\\
+\texttt{shear\_force\_magnitude\_per\_collision} & F\_s,i from Eq. C5. & Current tangential-force magnitude.\\
+\texttt{total\_force\_magnitude\_per\_collision} & F\_i from Eq. C5. & Current total collision-force magnitude.\\
+\texttt{normal\_stress\_value\_per\_collision} & sigma\_n,i from Eq. C11. & Normal stress proxy.\\
+\texttt{shear\_stress\_value\_per\_collision} & sigma\_s,i from Eq. C11. & Shear stress proxy.\\
+\texttt{stress\_value\_per\_collision} & sigma\_i from Eq. C11. & Total stress proxy.\\
+\texttt{normal\_power\_per\_collision} & P\_n,i from Eq. C12. & Normal power.\\
+\texttt{shear\_power\_per\_collision} & P\_s,i from Eq. C12. & Shear power.\\
+\texttt{power\_per\_collision} & P\_i from Eq. C12. & Total power.\\
+\bottomrule
+\end{longtable}
+
+\section*{Implementation notes}
+\noindent - All displayed formulas reflect the current implementation in stress\_collision\_based.py.\par
+\noindent - Collision continuity for the trapezoidal rule is matched by unordered particle pair and nearest contact position when multiple contacts share the same pair.\par
+\noindent - The collision summary and collision extracted file do not add a separate previous-only tail term. Tail handling is only added at particle level inside the shared timestep core.\par
+\noindent - If a denominator is zero, if no valid term exists, or if a feature flag is disabled in Stress\_settings.txt, the corresponding exported values remain 0.\par
+\noindent - The CSV expansion helper writes scalar fields such as time only once at the top of an extracted block, leaving the remaining rows blank in that scalar column.\par
+
+\end{document}
