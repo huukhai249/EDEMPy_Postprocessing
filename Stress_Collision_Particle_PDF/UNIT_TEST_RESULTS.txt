@@ -1,0 +1,27 @@
+test_duplicate_key_matches_by_position (test_stress_collision_based.SettingsAndStressTests.test_duplicate_key_matches_by_position) ... ok
+test_empty_collision_needs_only_count_getter (test_stress_collision_based.SettingsAndStressTests.test_empty_collision_needs_only_count_getter) ... ok
+test_empty_stage_has_clear_error (test_stress_collision_based.SettingsAndStressTests.test_empty_stage_has_clear_error) ... ok
+test_extract_pdf_files_are_separate_for_each_stage (test_stress_collision_based.SettingsAndStressTests.test_extract_pdf_files_are_separate_for_each_stage) ... ok
+test_no_cross_event_matching (test_stress_collision_based.SettingsAndStressTests.test_no_cross_event_matching) ... ok
+test_particle_stress_sums_repeated_endpoints (test_stress_collision_based.SettingsAndStressTests.test_particle_stress_sums_repeated_endpoints) ... ok
+test_pdf_normalization_and_zero_mass (test_stress_collision_based.SettingsAndStressTests.test_pdf_normalization_and_zero_mass) ... ok
+test_pipeline_new_ids_warmup_csv_and_plots (test_stress_collision_based.SettingsAndStressTests.test_pipeline_new_ids_warmup_csv_and_plots) ... ok
+test_stages_have_separate_outputs_and_exclusive_boundary (test_stress_collision_based.SettingsAndStressTests.test_stages_have_separate_outputs_and_exclusive_boundary) ... ok
+test_supplied_settings (test_stress_collision_based.SettingsAndStressTests.test_supplied_settings) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 9.369s
+
+OK
+mix.dem: 1 frames, extract requested at 6 s, saved frame 4 s
+Collision-based data saved to /tmp/tmpn7um3rg6/mix_AM_CB_collision_over_timeAllparticle.csv
+mix.dem: 2 frames, extract requested at 6 s, saved frame 6 s
+Collision-based data saved to /tmp/tmpn7um3rg6/mix_AM_CB_Binder_collision_over_timeAllparticle.csv
+mix.dem: 3 frames, extract requested at 6 s, saved frame 6 s
+Collision-based data saved to /tmp/tmpg1f9pjtr/mix_collision_over_timeAllparticle.csv
+disabled.dem: 3 frames, extract requested at 6 s, saved frame 6 s
+Collision-based data saved to /tmp/tmpg1f9pjtr/disabled_collision_over_timeAllparticle.csv
+mix.dem: 1 frames, extract requested at 6 s, saved frame 4 s
+Collision-based data saved to /tmp/tmp3_1qj4am/mix_AM_CB_collision_over_timeAllparticle.csv
+mix.dem: 2 frames, extract requested at 6 s, saved frame 6 s
+Collision-based data saved to /tmp/tmp3_1qj4am/mix_AM_CB_Binder_collision_over_timeAllparticle.csv

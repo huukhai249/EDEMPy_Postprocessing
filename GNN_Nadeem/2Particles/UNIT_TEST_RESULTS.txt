@@ -1,0 +1,40 @@
+test_both_sums_zero (test_gnn_nadeem_eq18.TestEq18Algebra.test_both_sums_zero) ... ok
+test_eq18_cross_denominators_are_reversed_relative_to_old_code (test_gnn_nadeem_eq18.TestEq18Algebra.test_eq18_cross_denominators_are_reversed_relative_to_old_code) ... ok
+test_missing_species_nan (test_gnn_nadeem_eq18.TestEq18Algebra.test_missing_species_nan) ... ok
+test_negative_count_fails (test_gnn_nadeem_eq18.TestEq18Algebra.test_negative_count_fails) ... ok
+test_overflow_count_fails (test_gnn_nadeem_eq18.TestEq18Algebra.test_overflow_count_fails) ... ok
+test_two_opposite_particles_yield_two_not_one (test_gnn_nadeem_eq18.TestEq18Algebra.test_two_opposite_particles_yield_two_not_one) ... ok
+test_analyze_exports_csv_and_respects_readonly_and_endtime (test_gnn_nadeem_eq18.TestFakeEDEMIntegration.test_analyze_exports_csv_and_respects_readonly_and_endtime) ... ok
+test_missing_particle_type_fails_loudly (test_gnn_nadeem_eq18.TestFakeEDEMIntegration.test_missing_particle_type_fails_loudly) ... ok
+test_no_frames_in_window_fails (test_gnn_nadeem_eq18.TestFakeEDEMIntegration.test_no_frames_in_window_fails) ... ok
+test_reads_either_named_or_indexed_types (test_gnn_nadeem_eq18.TestFakeEDEMIntegration.test_reads_either_named_or_indexed_types) ... ok
+test_bad_coordinates_raise (test_gnn_nadeem_eq18.TestNeighbors.test_bad_coordinates_raise) ... ok
+test_batch_size_invariance (test_gnn_nadeem_eq18.TestNeighbors.test_batch_size_invariance) ... ok
+test_coincident_points_do_not_duplicate_neighbors (test_gnn_nadeem_eq18.TestNeighbors.test_coincident_points_do_not_duplicate_neighbors) ... ok
+test_complete_segregation (test_gnn_nadeem_eq18.TestNeighbors.test_complete_segregation) ... ok
+test_empty_arrays_in_strange_shape_accepted (test_gnn_nadeem_eq18.TestNeighbors.test_empty_arrays_in_strange_shape_accepted) ... ok
+test_large_unequal_random_mix_close_to_one (test_gnn_nadeem_eq18.TestNeighbors.test_large_unequal_random_mix_close_to_one) ... ok
+test_nan_coordinates_raise (test_gnn_nadeem_eq18.TestNeighbors.test_nan_coordinates_raise) ... ok
+test_no_particles_returns_nan_not_zero (test_gnn_nadeem_eq18.TestNeighbors.test_no_particles_returns_nan_not_zero) ... ok
+test_perfect_alternating_neighbors_can_exceed_one (test_gnn_nadeem_eq18.TestNeighbors.test_perfect_alternating_neighbors_can_exceed_one) ... ok
+test_random_reference_finite_population (test_gnn_nadeem_eq18.TestNeighbors.test_random_reference_finite_population) ... ok
+test_ten_randomized_bruteforce_cases (test_gnn_nadeem_eq18.TestNeighbors.test_ten_randomized_bruteforce_cases) ... ok
+test_two_particles_exact (test_gnn_nadeem_eq18.TestNeighbors.test_two_particles_exact) ... ok
+test_unequal_abundances_bruteforce_crosscheck (test_gnn_nadeem_eq18.TestNeighbors.test_unequal_abundances_bruteforce_crosscheck) ... ok
+test_derivative_one_point_nan (test_gnn_nadeem_eq18.TestSettingsAndTimes.test_derivative_one_point_nan) ... ok
+test_derivative_uneven_timestamps (test_gnn_nadeem_eq18.TestSettingsAndTimes.test_derivative_uneven_timestamps) ... ok
+test_does_not_accidentally_parse_numbers_in_labels (test_gnn_nadeem_eq18.TestSettingsAndTimes.test_does_not_accidentally_parse_numbers_in_labels) ... ok
+test_duplicate_label_fails_loudly (test_gnn_nadeem_eq18.TestSettingsAndTimes.test_duplicate_label_fails_loudly) ... ok
+test_modern_settings_particle_selectors (test_gnn_nadeem_eq18.TestSettingsAndTimes.test_modern_settings_particle_selectors) ... ok
+test_old_two_line_settings (test_gnn_nadeem_eq18.TestSettingsAndTimes.test_old_two_line_settings) ... ok
+test_reject_nonmonotonic_timestamps (test_gnn_nadeem_eq18.TestSettingsAndTimes.test_reject_nonmonotonic_timestamps) ... ok
+test_sanity_check_settings (test_gnn_nadeem_eq18.TestSettingsAndTimes.test_sanity_check_settings) ... ok
+test_select_empty_works (test_gnn_nadeem_eq18.TestSettingsAndTimes.test_select_empty_works) ... ok
+test_select_inclusive_end (test_gnn_nadeem_eq18.TestSettingsAndTimes.test_select_inclusive_end) ... ok
+test_selector_index_or_name (test_gnn_nadeem_eq18.TestSettingsAndTimes.test_selector_index_or_name) ... ok
+test_unknown_label_fails_loudly (test_gnn_nadeem_eq18.TestSettingsAndTimes.test_unknown_label_fails_loudly) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 0.368s
+
+OK

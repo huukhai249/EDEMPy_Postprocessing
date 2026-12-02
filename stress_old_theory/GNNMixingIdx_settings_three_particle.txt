@@ -1,0 +1,8 @@
+Analysis_start_time (s)
+18
+Analysis_end_time(s)
+36
+Number of Neigbor Particle
+12
+Generate_plots?
+yes

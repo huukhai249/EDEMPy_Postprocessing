@@ -1,0 +1,21 @@
+Analysis_start_time (s)
+4
+Analysis_end_time(s)
+8
+Stress tensor calculation
+yes
+Stress intensity calculation
+yes
+Average collision number following time
+yes
+Collision force
+yes
+Generate_plots?
+yes
+Host particle material name (m)
+NCM
+Extract time (s)
+6
+High-impact event threshold (N)
+80
+

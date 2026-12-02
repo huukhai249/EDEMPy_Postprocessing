@@ -1,0 +1,32 @@
+test_all_zero_warning_and_guard (test_edem_contact_analysis.TestContactAnalysis.test_all_zero_warning_and_guard) ... WARNING: All selected frames report ZERO AM--CB contacts. It may be real, or the deck may NOT contain saved P-P Contacts at those frames. Check EDEM Selective Save / Full Save before interpreting zeros.
+ok
+test_bytes_particle_names_decoded (test_edem_contact_analysis.TestContactAnalysis.test_bytes_particle_names_decoded) ... ok
+test_contact_definition_overlap_positive_only (test_edem_contact_analysis.TestContactAnalysis.test_contact_definition_overlap_positive_only) ... ok
+test_csv_writer_and_expected_count (test_edem_contact_analysis.TestContactAnalysis.test_csv_writer_and_expected_count) ... ok
+test_duplicate_IDs_rejected (test_edem_contact_analysis.TestContactAnalysis.test_duplicate_IDs_rejected) ... ok
+test_empty_AM_fails_rather_than_divide_by_zero (test_edem_contact_analysis.TestContactAnalysis.test_empty_AM_fails_rather_than_divide_by_zero) ... ok
+test_invalid_contact_shape_rejected (test_edem_contact_analysis.TestContactAnalysis.test_invalid_contact_shape_rejected) ... ok
+test_large_64_bit_ids_not_rounded (test_edem_contact_analysis.TestContactAnalysis.test_large_64_bit_ids_not_rounded) ... ok
+test_missing_AM_type_in_mock_detected (test_edem_contact_analysis.TestContactAnalysis.test_missing_AM_type_in_mock_detected) ... ok
+test_mixed_types_both_directions_and_histogram (test_edem_contact_analysis.TestContactAnalysis.test_mixed_types_both_directions_and_histogram) ... ok
+test_mock_EDEMpy_adapter_and_indices (test_edem_contact_analysis.TestContactAnalysis.test_mock_EDEMpy_adapter_and_indices) ... ok
+test_no_contacts_and_empty_EDEM_array (test_edem_contact_analysis.TestContactAnalysis.test_no_contacts_and_empty_EDEM_array) ... ok
+test_non_integer_id_dtype_rejected (test_edem_contact_analysis.TestContactAnalysis.test_non_integer_id_dtype_rejected) ... ok
+test_only_AM_AM_and_CB_CB (test_edem_contact_analysis.TestContactAnalysis.test_only_AM_AM_and_CB_CB) ... ok
+test_overlap_between_groups_rejected (test_edem_contact_analysis.TestContactAnalysis.test_overlap_between_groups_rejected) ... ok
+test_partial_save_contact_warning (test_edem_contact_analysis.TestContactAnalysis.test_partial_save_contact_warning) ... WARNING: Some saved frames contain zero total P-P contact records while others contain contacts. This may indicate Partial Saves without Contacts (Particle-Particle). Do not interpret these zero frames as physical mixing results without verifying the Data Save settings.
+ok
+test_pure_python_oracle_randomized (test_edem_contact_analysis.TestContactAnalysis.test_pure_python_oracle_randomized) ... ok
+test_realistic_one_million_AM_performance_shape (test_edem_contact_analysis.TestContactAnalysis.test_realistic_one_million_AM_performance_shape) ... ok
+test_unsorted_ids (test_edem_contact_analysis.TestContactAnalysis.test_unsorted_ids) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.110s
+
+OK
+frame=0  t=5s  N_AM=2 AM-CB contacts=0 contacted AM=0.000%
+frame=0  t=5s  N_AM=2 AM-CB contacts=0 contacted AM=0.000%
+frame=0  t=12.5s  N_AM=3 AM-CB contacts=2 contacted AM=66.667%
+frame=0  t=12.5s  N_AM=3 AM-CB contacts=2 contacted AM=66.667%
+frame=0  t=10s  N_AM=1 AM-CB contacts=1 contacted AM=100.000%
+frame=1  t=10.1s  N_AM=1 AM-CB contacts=0 contacted AM=0.000%
