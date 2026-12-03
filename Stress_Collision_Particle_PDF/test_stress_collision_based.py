@@ -105,6 +105,21 @@ class SettingsAndStressTests(unittest.TestCase):
             self.assertTrue(list(deck.parent.glob("mix_AM_CB_collision_extracted_at_*.csv")))
             self.assertTrue(list(deck.parent.glob("mix_AM_CB_Binder_collision_extracted_at_*.csv")))
 
+    def test_two_stage_scripts_use_configured_windows_without_binder_start(self):
+        settings = replace(stress.load_settings(Path("Stress_settings.txt")), generate_plots=False)
+        with TemporaryDirectory() as folder:
+            deck = Path(folder) / "mix.dem"
+            for stage, label, expected in (
+                ("binary", "AM_CB", [4]),
+                ("binder", "AM_CB_Binder", [6, 8]),
+            ):
+                window = replace(settings, start_time=expected[0], end_time=expected[-1],
+                                 extract_data_time=expected[0])
+                stress.process_dem_file(deck, window, FakeDeck, stage=stage)
+                path = deck.with_name(f"mix_{label}_collision_over_timeAllparticle.csv")
+                with path.open() as stream:
+                    self.assertEqual([float(row["time"]) for row in csv.DictReader(stream)], expected)
+
     def test_empty_stage_has_clear_error(self):
         settings = replace(stress.load_settings(Path("Stress_settings.txt")), generate_plots=False)
         with TemporaryDirectory() as folder:

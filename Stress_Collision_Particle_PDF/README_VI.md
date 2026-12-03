@@ -4,18 +4,20 @@ Bản này dùng trực tiếp file `Stress_settings.txt` bạn gửi. Cửa s�
 
 ## Chạy theo hai giai đoạn
 
-Giải nén và giữ hai script chạy cùng file lõi `stress_collision_based.py` và file cấu hình. Chạy bằng Python có EDEMpy và NumPy. Đặt đúng mốc bắt đầu cấp Binder theo deck. Ví dụ dưới đây dùng **6 giây để minh họa**, độc lập với giá trị `Extract time (s)` trong file cấu hình.
+Giải nén và giữ hai script chạy cùng file lõi `stress_collision_based.py`. Chạy bằng Python có EDEMpy và NumPy. Đặt khoảng phân tích và thời điểm extract trong cấu hình phù hợp với mỗi giai đoạn. Có thể sửa lần lượt cùng một file cấu hình hoặc dùng hai file riêng với `--settings`.
 
 ```bash
-python stress_collision_binary.py --deck "Mixing.dem" --binder-start 6
-python stress_collision_after_binder.py --deck "Mixing.dem" --binder-start 6
+python stress_collision_binary.py --deck "Mixing.dem" --settings "Stress_settings_binary.txt"
+python stress_collision_after_binder.py --deck "Mixing.dem" --settings "Stress_settings_after_binder.txt"
 ```
 
-Script AM + CB lấy các khung trước mốc cấp Binder. Script AM + CB + Binder lấy các khung từ mốc cấp Binder trở đi, gồm cả giai đoạn đang cấp. Cả hai chỉ xuất khung thuộc cửa sổ 4–8 s đã cấu hình. Mốc phân chia được cung cấp qua lệnh, dựa trên thời gian mô phỏng. Chỉ số được tính cho toàn bộ va chạm hạt–hạt có trong từng khung thuộc giai đoạn, gồm cả AM–CB và các cặp cùng loại sau khi cấp Binder. Hai script dùng cùng định nghĩa stress proxy của báo cáo.
+Hai tên file cấu hình trên là ví dụ. Tạo chúng bằng cách sao chép `Stress_settings.txt` và sửa các mốc thời gian, hoặc bỏ `--settings` để dùng file mặc định.
 
-Mỗi script chọn khung extract gần thời gian yêu cầu nhất trong chính giai đoạn của nó và in ra thời gian thực tế. Khoảng lấy mẫu của khung đầu sau mốc có thể kéo dài về trước mốc vì công thức dùng khung lưu liền trước. Thống kê tích lũy host bắt đầu lại ở mỗi lần chạy.
+Script binary dành cho cửa sổ chỉ có AM và CB. Script after Binder dành cho cửa sổ sau khi thêm Binder. Mặc định cả hai đọc tất cả các khung có thời gian nằm trong cửa sổ cấu hình, gồm hai đầu nếu có khung đã lưu tại đó. Tên giai đoạn dùng để đặt tên kết quả. Script thống kê toàn bộ các cặp hạt–hạt trong cửa sổ và dựa vào cửa sổ bạn chọn để xác định giai đoạn. Nếu cần giữ hành vi cũ, có thể truyền thêm `--binder-start` để lọc tiếp theo mốc cấp Binder.
 
-Có thể dùng `--settings` để chỉ định file cấu hình hoặc bỏ `--deck` để quét file .dem trong thư mục hiện tại và các thư mục con. Khi quét, cùng mốc Binder áp dụng cho mọi deck. Deck được mở chỉ đọc. Kết quả ghi cạnh deck, có hậu tố `_AM_CB` hoặc `_AM_CB_Binder` ngay sau tên deck. Khi bật `Generate_plots?`, cần Matplotlib để có PNG.
+Mỗi script chọn khung extract gần thời gian yêu cầu nhất trong cửa sổ đã chọn. Công thức stress có thể dùng khung lưu liền trước để ghép sự kiện tại khung đầu. Thống kê tích lũy host bắt đầu lại ở mỗi lần chạy.
+
+Có thể bỏ `--deck` để quét các file .dem trong thư mục hiện tại và các thư mục con. Deck được mở chỉ đọc. Kết quả ghi cạnh deck, có hậu tố `_AM_CB` hoặc `_AM_CB_Binder` ngay sau tên deck. Khi bật `Generate_plots?`, cần Matplotlib để có PNG.
 
 - `*_collision_over_timeAllparticle.csv` chứa thống kê từng khung. Tùy chọn tính số va chạm trung bình theo hạt đã có cột `Ave_number_of_collisions_per_particle`.
 - `*_collision_extracted_at_*.csv` chứa các va chạm ở khung được chọn, với thời gian lưu thực tế trong tên file. Nếu khung đó rỗng, chương trình báo và bỏ qua xuất chi tiết.

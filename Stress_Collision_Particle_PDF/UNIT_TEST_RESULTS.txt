@@ -8,20 +8,25 @@ test_pdf_normalization_and_zero_mass (test_stress_collision_based.SettingsAndStr
 test_pipeline_new_ids_warmup_csv_and_plots (test_stress_collision_based.SettingsAndStressTests.test_pipeline_new_ids_warmup_csv_and_plots) ... ok
 test_stages_have_separate_outputs_and_exclusive_boundary (test_stress_collision_based.SettingsAndStressTests.test_stages_have_separate_outputs_and_exclusive_boundary) ... ok
 test_supplied_settings (test_stress_collision_based.SettingsAndStressTests.test_supplied_settings) ... ok
+test_two_stage_scripts_use_configured_windows_without_binder_start (test_stress_collision_based.SettingsAndStressTests.test_two_stage_scripts_use_configured_windows_without_binder_start) ... ok
 
 ----------------------------------------------------------------------
-Ran 10 tests in 9.369s
+Ran 11 tests in 1.841s
 
 OK
 mix.dem: 1 frames, extract requested at 6 s, saved frame 4 s
-Collision-based data saved to /tmp/tmpn7um3rg6/mix_AM_CB_collision_over_timeAllparticle.csv
+Collision-based data saved to /tmp/tmpad8ozvws/mix_AM_CB_collision_over_timeAllparticle.csv
 mix.dem: 2 frames, extract requested at 6 s, saved frame 6 s
-Collision-based data saved to /tmp/tmpn7um3rg6/mix_AM_CB_Binder_collision_over_timeAllparticle.csv
+Collision-based data saved to /tmp/tmpad8ozvws/mix_AM_CB_Binder_collision_over_timeAllparticle.csv
 mix.dem: 3 frames, extract requested at 6 s, saved frame 6 s
-Collision-based data saved to /tmp/tmpg1f9pjtr/mix_collision_over_timeAllparticle.csv
+Collision-based data saved to /tmp/tmphp0s9ctq/mix_collision_over_timeAllparticle.csv
 disabled.dem: 3 frames, extract requested at 6 s, saved frame 6 s
-Collision-based data saved to /tmp/tmpg1f9pjtr/disabled_collision_over_timeAllparticle.csv
+Collision-based data saved to /tmp/tmphp0s9ctq/disabled_collision_over_timeAllparticle.csv
 mix.dem: 1 frames, extract requested at 6 s, saved frame 4 s
-Collision-based data saved to /tmp/tmp3_1qj4am/mix_AM_CB_collision_over_timeAllparticle.csv
+Collision-based data saved to /tmp/tmpvxxb3o5g/mix_AM_CB_collision_over_timeAllparticle.csv
 mix.dem: 2 frames, extract requested at 6 s, saved frame 6 s
-Collision-based data saved to /tmp/tmp3_1qj4am/mix_AM_CB_Binder_collision_over_timeAllparticle.csv
+Collision-based data saved to /tmp/tmpvxxb3o5g/mix_AM_CB_Binder_collision_over_timeAllparticle.csv
+mix.dem: 1 frames, extract requested at 4 s, saved frame 4 s
+Collision-based data saved to /tmp/tmph7h3n_5k/mix_AM_CB_collision_over_timeAllparticle.csv
+mix.dem: 2 frames, extract requested at 6 s, saved frame 6 s
+Collision-based data saved to /tmp/tmph7h3n_5k/mix_AM_CB_Binder_collision_over_timeAllparticle.csv
