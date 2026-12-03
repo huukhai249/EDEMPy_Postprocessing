@@ -679,7 +679,7 @@ def process_dem_file(
     dem_path: Path, settings: StressSettings, deck_class=None, *,
     stage=None, binder_start=None,
 ) -> None:
-    if stage is not None and (binder_start is None or not np.isfinite(binder_start) or binder_start < 0):
+    if binder_start is not None and (not np.isfinite(binder_start) or binder_start < 0):
         raise ValueError("Binder start time must be finite and nonnegative")
     output_stem = (f"{dem_path.stem}_{STAGE_LABELS[stage]}"
                    if stage is not None else dem_path.stem)
@@ -706,7 +706,7 @@ def process_dem_file(
         tolerance = 1e-9
         in_window = ((times >= settings.start_time - tolerance)
                      & (times <= settings.end_time + tolerance))
-        if stage is not None:
+        if stage is not None and binder_start is not None:
             # A frame on the boundary belongs to the Binder stage.
             before_binder = times < binder_start - tolerance
             in_window &= before_binder if stage == "binary" else ~before_binder
@@ -759,8 +759,8 @@ def process_dem_file(
 
 def run_stage(stage: str) -> None:
     parser = argparse.ArgumentParser(description=f"EDEM collision analysis: {STAGE_LABELS[stage]}")
-    parser.add_argument("--binder-start", type=float, required=True,
-                        help="Time in seconds when Binder starts entering the vessel")
+    parser.add_argument("--binder-start", type=float,
+                        help="Optional additional cutoff at the start of Binder feeding (seconds)")
     parser.add_argument("--settings", type=Path, default=Path("Stress_settings.txt"))
     parser.add_argument("--deck", type=Path, help="A single deck; default scans the current directory")
     args = parser.parse_args()

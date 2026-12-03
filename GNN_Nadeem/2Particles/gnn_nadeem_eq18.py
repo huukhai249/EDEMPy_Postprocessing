@@ -285,7 +285,7 @@ def get_particle_positions(deck: Any, timestep_index: int,
     """Uses the documented EDEMpy 2023.1 timestep[...][type].getPositions()."""
     step = deck.timestep[timestep_index]
     try:
-        particle_data = step[particle_type]
+        particle_data = step.particle[particle_type]
         positions = particle_data.getPositions()
     except Exception as exc:
         raise RuntimeError(
